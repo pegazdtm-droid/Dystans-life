@@ -1,0 +1,64 @@
+---
+// Strona „link w bio” — wpisz dystans.life/ig w profilu na Instagramie.
+import '@fontsource/young-serif/400.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { getPosts } from '../lib/posts';
+import { SITE, CATEGORIES, readingMinutes } from '../site';
+
+const posts = (await getPosts()).slice(0, 4);
+const tag = '?z=ig-bio';
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.name} — z Instagrama</title>
+    <meta name="description" content={SITE.tagline} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#004225" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="top">
+        <Logo variant="full" width={200} />
+        <p class="tag">{SITE.tagline}</p>
+      </div>
+
+      <div class="links">
+        {posts.map((p, i) => (
+          <a class={i === 0 ? 'card card--new' : 'card'} href={`/${p.id}${tag}`}>
+            <span class="card-cat">{i === 0 ? 'Najnowszy · ' : ''}{CATEGORIES[p.data.category].name}</span>
+            <span class="card-title">{p.data.title}</span>
+            <span class="card-meta">{readingMinutes(p.body)} min drogi</span>
+          </a>
+        ))}
+        <a class="card card--nl" href={`/#newsletter`}>
+          <span class="card-cat">List z drogi</span>
+          <span class="card-title">Zapisz się na newsletter</span>
+        </a>
+        <a class="plain" href={`/${tag}`}>Cała strona →</a>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  body { background: var(--green); }
+  .page { max-width: 520px; margin: 0 auto; padding: 48px 20px 64px; display: flex; flex-direction: column; gap: 36px; }
+  .top { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  .tag { margin: 0; font-family: var(--display); font-size: 20px; color: var(--green-soft); }
+  .links { display: flex; flex-direction: column; gap: 12px; }
+  .card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; background: var(--paper); color: var(--ink); }
+  .card:hover { background: #fff; color: var(--ink); }
+  .card--new { border-top: 6px solid var(--sun1); }
+  .card--nl { background: var(--sun1); }
+  .card-cat { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); }
+  .card--nl .card-cat { color: var(--ink-strong); }
+  .card-title { font-family: var(--display); font-size: 22px; line-height: 1.2; color: var(--ink-strong); }
+  .card-meta { font-size: 13px; color: var(--muted); }
+  .plain { text-align: center; padding: 14px; color: #fff; font-weight: 600; }
+</style>

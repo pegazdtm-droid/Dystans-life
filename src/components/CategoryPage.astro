@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PostRow from './PostRow.astro';
+import { getPosts } from '../lib/posts';
+import { CATEGORIES, type CategoryKey } from '../site';
+
+interface Props { slug: CategoryKey }
+const { slug } = Astro.props;
+const cat = CATEGORIES[slug];
+const posts = (await getPosts()).filter((p) => p.data.category === slug);
+---
+<Base title={cat.name} description={cat.desc}>
+  <section class="wrap head">
+    <span class="bar" style={`background:${cat.color}`}></span>
+    <h1 class="display">{cat.name}</h1>
+    <p class="lead">{cat.desc}</p>
+  </section>
+  <section class="wrap list">
+    {posts.length > 0
+      ? posts.map((post) => <PostRow post={post} />)
+      : <p class="empty">Pierwszy tekst w tym dziale jest już w drodze.</p>}
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: 80px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin-left: 0; }
+  .bar { width: 48px; height: 5px; }
+  h1 { font-size: clamp(44px, 7vw, 72px); color: var(--green); }
+  .list { padding-bottom: 88px; }
+  .empty { font-family: var(--text); font-size: 20px; color: var(--muted); padding: 28px 0; border-top: 1px solid var(--line); margin: 0; }
+</style>

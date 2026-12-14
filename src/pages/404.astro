@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Zabłądziłeś" newsletter={false}>
+  <section class="wrap box">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1 class="display">Tej drogi tu nie ma.</h1>
+    <p class="lead">Czasem zabłądzić to najlepszy sposób, żeby złapać dystans. Ale jeśli wolisz wrócić na szlak:</p>
+    <a class="btn" href="/">Strona główna</a>
+  </section>
+</Base>
+
+<style>
+  .box { padding-block: 120px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 760px; }
+  .stripes { width: 80px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); }
+</style>

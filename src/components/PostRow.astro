@@ -1,0 +1,25 @@
+---
+import type { Post } from '../lib/posts';
+import { CATEGORIES, readingMinutes } from '../site';
+interface Props { post: Post }
+const { post } = Astro.props;
+const cat = CATEGORIES[post.data.category];
+---
+<a href={`/${post.id}`} class="row">
+  <span class="cat">{cat.name}</span>
+  <span class="body">
+    <span class="title">{post.data.title}</span>
+    <span class="lead">{post.data.lead}</span>
+  </span>
+  <span class="meta">{readingMinutes(post.body)} min drogi</span>
+</a>
+
+<style>
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; padding: 28px 0; border-top: 1px solid var(--line); color: var(--ink); }
+  .row:hover .title { color: var(--green); }
+  .cat { flex: 0 0 120px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); }
+  .body { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .title { font-family: var(--display); font-size: clamp(24px, 3vw, 30px); line-height: 1.2; color: var(--ink-strong); transition: color .2s; }
+  .lead { font-family: var(--text); font-size: 19px; line-height: 1.45; color: #4a564f; }
+  .meta { flex: 0 0 auto; }
+</style>

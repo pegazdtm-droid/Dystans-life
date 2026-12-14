@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostRow from '../components/PostRow.astro';
+import { getPosts } from '../lib/posts';
+import { CATEGORIES, TYPES, SITE, readingMinutes } from '../site';
+
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== featured).slice(0, 8);
+---
+<Base>
+  {featured && (
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
+          {CATEGORIES[featured.data.category].name} · {TYPES[featured.data.type]}
+        </div>
+        <h1 class="display hero-title"><a href={`/${featured.id}`}>{featured.data.title}</a></h1>
+        <p class="lead">{featured.data.lead}</p>
+        <div class="hero-meta">
+          <span class="meta">{readingMinutes(featured.body)} min drogi</span>
+          <a class="link-underline" href={`/${featured.id}`}>Czytaj dalej</a>
+        </div>
+      </div>
+      {featured.data.cover ? (
+        <Image class="hero-img" src={featured.data.cover} alt={featured.data.coverAlt ?? ''} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 560px" />
+      ) : (
+        <div class="hero-img hero-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="stripes"><span></span><span></span><span></span></span>
+        </div>
+      )}
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="wrap list">
+      <h2 class="section-label">Ostatnio w drodze</h2>
+      {rest.map((post) => <PostRow post={post} />)}
+    </section>
+  )}
+
+  <section class="dirs">
+    <div class="wrap">
+      <h2 class="section-label">Cztery kierunki</h2>
+      <div class="dirs-grid">
+        {Object.entries(CATEGORIES).map(([slug, c]) => (
+          <a href={`/${slug}`} class="dir">
+            <span class="dir-bar" style={`background:${c.color}`}></span>
+            <span class="dir-name">{c.name}</span>
+            <span class="dir-desc">{c.desc}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <p class="wrap motto">{SITE.tagline}</p>
+</Base>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: center; padding-block: 80px 64px; }
+  .hero-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .hero-title { font-size: clamp(38px, 5.2vw, 58px); }
+  .hero-title a { color: inherit; }
+  .hero-meta { display: flex; align-items: center; gap: 20px; }
+  .hero-img { flex: 1 1 420px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hero-art { position: relative; background: var(--green); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .hero-art .sun { position: absolute; left: 50%; bottom: 39px; width: 38%; aspect-ratio: 2 / 1; transform: translateX(-50%); border-radius: 999px 999px 0 0; background: var(--sun2); opacity: .9; }
+  .hero-art .stripes { position: relative; }
+  .hero-art .stripes > span { height: 10px !important; }
+  .list { padding-block: 16px 80px; }
+  .dirs { background: var(--paper-2); padding-block: 72px; }
+  .dirs .section-label { margin-bottom: 32px; }
+  .dirs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .dir { display: flex; flex-direction: column; gap: 10px; color: var(--ink); }
+  .dir-bar { height: 4px; width: 40px; }
+  .dir-name { font-family: var(--display); font-size: 32px; color: var(--green); }
+  .dir-desc { font-family: var(--text); font-size: 18px; line-height: 1.45; color: #4a564f; }
+  .dir:hover .dir-name { color: var(--sun3); }
+  .motto { margin: 0 auto; padding-block: 56px; text-align: center; font-family: var(--display); font-size: clamp(22px, 3vw, 28px); color: var(--green); }
+</style>

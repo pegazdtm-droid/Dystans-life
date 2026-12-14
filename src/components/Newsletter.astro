@@ -1,0 +1,48 @@
+---
+import { SITE } from '../site';
+const action = SITE.newsletterAction;
+---
+<section id="newsletter" class="nl">
+  <div class="wrap inner">
+    <div class="copy">
+      <div class="label">List z drogi</div>
+      <h2 class="display title">Złap dystans.</h2>
+      <p>Raz na jakiś czas list prosto do skrzynki: nowy tekst, jedno zdjęcie i jedna rzecz do przemyślenia. Bez spamu.</p>
+    </div>
+    {action ? (
+      <form class="form" method="post" action={action}>
+        <label for="nl-email">Twój e-mail</label>
+        <div class="row">
+          <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="imie@przyklad.pl" />
+          <button class="btn" type="submit">Zapisz się</button>
+        </div>
+        <small>Zapisując się, akceptujesz <a href="/polityka-prywatnosci">politykę prywatności</a>.</small>
+      </form>
+    ) : (
+      <div class="form">
+        <a class="btn" href={`mailto:${SITE.email}?subject=Chc%C4%99%20dosta%C4%87%20List%20z%20drogi`}>Zapisz się mailem</a>
+        <small>Formularz ruszy po podpięciu narzędzia do newslettera.</small>
+      </div>
+    )}
+  </div>
+  <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<style>
+  .nl { background: var(--green); color: #fff; }
+  .inner { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-end; justify-content: space-between; padding-block: 80px; }
+  .copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sun1); }
+  .title { font-size: clamp(36px, 5vw, 48px); color: #fff; }
+  p { margin: 0; font-family: var(--text); font-size: 20px; line-height: 1.5; color: var(--green-soft); }
+  .form { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  label, small { font-size: 14px; color: var(--green-soft); }
+  small a { color: #fff; text-decoration: underline; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+  input {
+    flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 16px; border: 1px solid #5c8c72; border-radius: 8px;
+    background: #0b4e2f; color: #fff; font: 16px var(--sans);
+  }
+  input::placeholder { color: #a9c2b4; }
+  .btn { min-height: 52px; border-radius: 8px; }
+</style>

@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+import { CATEGORIES } from '../site';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="logo-link" aria-label="dystans.life — strona główna">
+      <Logo variant="mini" width={132} />
+    </a>
+    <nav aria-label="Główna nawigacja">
+      {Object.entries(CATEGORIES).map(([slug, c]) => (
+        <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined}>{c.name}</a>
+      ))}
+      <a href="/o-mnie" aria-current={path === '/o-mnie' ? 'page' : undefined}>O mnie</a>
+      <a href="#newsletter" class="btn nav-cta">List z drogi</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { background: var(--green); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 22px; }
+  .logo-link { display: block; line-height: 0; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 15px; font-weight: 500; }
+  nav a { color: #fff; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--sun1); }
+  .nav-cta { min-height: 40px; padding: 0 16px; font-size: 14px; color: var(--ink-strong) !important; }
+  @media (max-width: 640px) {
+    nav { gap: 6px 18px; font-size: 14px; }
+    .nav-cta { display: none; }
+  }
+</style>

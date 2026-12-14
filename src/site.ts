@@ -1,0 +1,34 @@
+// Podstawowe ustawienia strony. Zmieniaj tutaj, a zmiana pojawi się wszędzie.
+export const SITE = {
+  name: 'dystans.life',
+  tagline: 'Rozbrajamy rzeczywistość. Z dystansu.',
+  description:
+    'Blog o podróżach, psychologii codzienności, praktycznych poradach i życiu — wszystko oglądane z dystansu.',
+  author: '[PSEUDONIM]',
+  instagram: 'https://instagram.com/[TWOJ_PROFIL]',
+  email: '[TWOJ_EMAIL]',
+  // Adres formularza newslettera od dostawcy (np. MailerLite, Buttondown).
+  // Dopóki jest pusty, przycisk zapisu prowadzi do wiadomości e-mail.
+  newsletterAction: '',
+};
+
+export const CATEGORIES = {
+  droga: { name: 'Droga', color: 'var(--sun1)', desc: 'Miejsca, trasy i to, co dzieje się z człowiekiem po drodze.' },
+  glowa: { name: 'Głowa', color: 'var(--sun2)', desc: 'Psychologia codzienności — uwaga, emocje, granice, odpoczynek.' },
+  jak: { name: 'Jak', color: 'var(--sun3)', desc: 'Konkretne poradniki: od pakowania plecaka po cyfrowy odwyk.' },
+  zycie: { name: 'Życie', color: 'var(--green)', desc: 'Rzeczy, rytuały i drobne wybory, które robią różnicę.' },
+} as const;
+
+export type CategoryKey = keyof typeof CATEGORIES;
+
+export const TYPES = {
+  esej: 'Esej',
+  poradnik: 'Poradnik',
+  fotoreportaz: 'Fotoreportaż',
+} as const;
+
+/** Czas czytania w minutach — ok. 200 słów na minutę. */
+export function readingMinutes(body: string = ''): number {
+  const words = body.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}

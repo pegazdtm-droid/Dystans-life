@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <Logo variant="full" width={190} />
+    <div class="links">
+      <a href={SITE.instagram} rel="me">Instagram</a>
+      <a href="/o-mnie">O mnie</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/polityka-prywatnosci">Prywatność</a>
+      <span>© {year} {SITE.author}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--green); color: var(--green-soft); }
+  .inner { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-block: 56px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; }
+  .links a { color: var(--green-soft); }
+  .links a:hover { color: #fff; }
+</style>

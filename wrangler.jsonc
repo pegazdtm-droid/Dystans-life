@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers — strona jako statyczne pliki z folderu dist/ (darmowe i bez limitu ruchu).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dystans-life",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

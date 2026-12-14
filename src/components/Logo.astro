@@ -1,0 +1,40 @@
+---
+import { WORD_PATH } from './logoPaths';
+
+interface Props {
+  /** 'mini' — bez podpisu (nagłówek), 'full' — z podpisem DYSTANS.LIFE (stopka) */
+  variant?: 'mini' | 'full';
+  width?: number;
+  /** Kolor tła, na którym stoi logo — z niego robione jest wycięcie wokół „y”. */
+  bg?: string;
+}
+const { variant = 'mini', width = 132, bg = '#004225' } = Astro.props;
+const vbH = variant === 'full' ? 116 : 95;
+const height = Math.round((width * vbH) / 253);
+---
+<svg width={width} height={height} viewBox={`0 0 253 ${vbH}`} role="img" aria-label="dystans.life">
+  <rect x="0" y="64" width="253" height="9" fill="#F2B544"></rect>
+  <rect x="0" y="76" width="253" height="7" fill="#E0762F"></rect>
+  <rect x="0" y="86" width="253" height="5" fill="#B8432F"></rect>
+  <path
+    transform="translate(-1.98 62)"
+    d={WORD_PATH}
+    fill="#FFFFFF"
+    stroke={bg}
+    stroke-width="7"
+    stroke-linejoin="round"
+    paint-order="stroke"
+  ></path>
+  {variant === 'full' && (
+    <text
+      x="0"
+      y="110"
+      textLength="253"
+      lengthAdjust="spacing"
+      font-family="Inter Variable, Inter, sans-serif"
+      font-weight="600"
+      font-size="11"
+      fill="#E9E4D6"
+    >DYSTANS.LIFE</text>
+  )}
+</svg>
