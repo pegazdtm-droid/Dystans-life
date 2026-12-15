@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getPosts, type Post } from '../lib/posts';
-import { CATEGORIES, TYPES, SITE, readingMinutes } from '../site';
+import { CATEGORIES, SITE, readingMinutes } from '../site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -27,9 +27,9 @@ const ogImage = d.cover?.src;
 
   <article>
     <header class="head">
-      <div class="eyebrow">
+      <div class="eyebrow eyebrow--cat">
         <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span><a href={`/${d.category}`}>{cat.name}</a> · {TYPES[d.type]}</span>
+        <span><a href={`/${d.category}`}>{cat.name}<span class="rdot" aria-hidden="true"></span></a></span>
       </div>
       <h1 class="display title">{d.title}</h1>
       <p class="lead dek">{d.lead}</p>

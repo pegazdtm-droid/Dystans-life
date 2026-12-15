@@ -74,6 +74,7 @@ a:hover { color: #ffd27a; }
   color: var(--amber);
 }
 .eyebrow a { color: inherit; }
+.eyebrow--cat { text-transform: none; font-size: 26px; letter-spacing: 0.06em; }
 .section-label {
   margin: 0 0 8px; font-family: var(--mono); font-size: 22px; font-weight: 400; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--muted);

@@ -5,7 +5,7 @@ import Logo from '../components/Logo.astro';
 import PostRow from '../components/PostRow.astro';
 import las from '../assets/las-poziomy.jpg';
 import { getPosts } from '../lib/posts';
-import { CATEGORIES, TYPES, SITE, readingMinutes } from '../site';
+import { CATEGORIES, SITE, readingMinutes } from '../site';
 
 const posts = await getPosts();
 const featured = posts.find((p) => p.data.featured) ?? posts[0];
@@ -37,9 +37,9 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
 
   {featured && (
     <section id="start" class="wrap featured">
-      <div class="eyebrow">
+      <div class="eyebrow eyebrow--cat">
         <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
-        {CATEGORIES[featured.data.category].name} · {TYPES[featured.data.type]}
+        <a href={`/${featured.data.category}`}>{CATEGORIES[featured.data.category].name}<span class="rdot" aria-hidden="true"></span></a>
       </div>
       <h2 class="display f-title"><a href={`/${featured.id}`}>{featured.data.title}</a></h2>
       <p class="lead f-lead">{featured.data.lead}</p>
