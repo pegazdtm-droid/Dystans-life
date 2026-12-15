@@ -14,10 +14,10 @@ export const SITE = {
 };
 
 export const CATEGORIES = {
-  droga: { name: 'Droga', color: 'var(--sun1)', desc: 'Miejsca, trasy i to, co dzieje się z człowiekiem po drodze.' },
-  glowa: { name: 'Głowa', color: 'var(--sun2)', desc: 'Psychologia codzienności — uwaga, emocje, granice, odpoczynek.' },
-  jak: { name: 'Jak', color: 'var(--sun3)', desc: 'Konkretne poradniki: od pakowania plecaka po cyfrowy odwyk.' },
-  zycie: { name: 'Życie', color: 'var(--green)', desc: 'Rzeczy, rytuały i drobne wybory, które robią różnicę.' },
+  droga: { name: 'Droga', color: 'var(--amber)', desc: 'Miejsca, trasy i to, co dzieje się z człowiekiem po drodze.' },
+  glowa: { name: 'Głowa', color: 'var(--ember)', desc: 'Psychologia codzienności — uwaga, emocje, granice, odpoczynek.' },
+  jak: { name: 'Jak', color: 'var(--rust)', desc: 'Konkretne poradniki: od pakowania plecaka po cyfrowy odwyk.' },
+  zycie: { name: 'Życie', color: 'var(--neon)', desc: 'Rzeczy, rytuały i drobne wybory, które robią różnicę.' },
 } as const;
 
 export type CategoryKey = keyof typeof CATEGORIES;

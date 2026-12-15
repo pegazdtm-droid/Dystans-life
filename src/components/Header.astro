@@ -6,7 +6,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="logo-link" aria-label="dystans.life — strona główna">
-      <Logo variant="mini" width={132} />
+      <Logo width={138} glitch="hover" />
     </a>
     <nav aria-label="Główna nawigacja">
       {Object.entries(CATEGORIES).map(([slug, c]) => (
@@ -19,15 +19,23 @@ const path = Astro.url.pathname;
 </header>
 
 <style>
-  .site-header { background: var(--green); }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 22px; }
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(13, 18, 16, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 16px; }
   .logo-link { display: block; line-height: 0; }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 15px; font-weight: 500; }
-  nav a { color: #fff; }
-  nav a:hover, nav a[aria-current='page'] { color: var(--sun1); }
-  .nav-cta { min-height: 40px; padding: 0 16px; font-size: 14px; color: var(--ink-strong) !important; }
+  nav a { color: var(--ink-soft); }
+  nav a:hover, nav a[aria-current='page'] { color: var(--ink-strong); text-shadow: 0 0 12px rgba(242,181,68,.5); }
+  .nav-cta { min-height: 38px; padding: 0 14px; font-size: 19px; color: #ffd27a !important; }
+  .nav-cta:hover { color: var(--bg) !important; }
   @media (max-width: 640px) {
-    nav { gap: 6px 18px; font-size: 14px; }
+    .bar { padding-block: 12px; }
+    nav { gap: 6px 16px; font-size: 14px; }
     .nav-cta { display: none; }
   }
 </style>

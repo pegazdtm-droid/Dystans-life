@@ -4,8 +4,12 @@ import { SITE } from '../site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
+  <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap inner">
-    <Logo variant="full" width={190} />
+    <div class="brand">
+      <Logo width={180} glitch="hover" />
+      <span class="tag">{SITE.tagline}</span>
+    </div>
     <div class="links">
       <a href={SITE.instagram} rel="me">Instagram</a>
       <a href="/o-mnie">O mnie</a>
@@ -17,9 +21,11 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { background: var(--green); color: var(--green-soft); }
+  .site-footer { background: #090d0b; color: var(--muted); }
   .inner { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-block: 56px; }
+  .brand { display: flex; flex-direction: column; gap: 14px; }
+  .tag { font-family: var(--mono); font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; }
-  .links a { color: var(--green-soft); }
-  .links a:hover { color: #fff; }
+  .links a { color: var(--ink-soft); }
+  .links a:hover { color: var(--amber); }
 </style>

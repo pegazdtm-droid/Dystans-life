@@ -1,40 +1,53 @@
 ---
+// Neonowe logo: „dystans” w zielonym neonie + czerwona kropka.
+// glitch: 'auto' — zakłócenie co kilka sekund (hero), 'hover' — po najechaniu (nagłówek), 'none'.
 import { WORD_PATH } from './logoPaths';
 
 interface Props {
-  /** 'mini' — bez podpisu (nagłówek), 'full' — z podpisem DYSTANS.LIFE (stopka) */
-  variant?: 'mini' | 'full';
-  width?: number;
-  /** Kolor tła, na którym stoi logo — z niego robione jest wycięcie wokół „y”. */
-  bg?: string;
+  width?: number | string;
+  glitch?: 'auto' | 'hover' | 'none';
+  label?: string;
 }
-const { variant = 'mini', width = 132, bg = '#004225' } = Astro.props;
-const vbH = variant === 'full' ? 116 : 95;
-const height = Math.round((width * vbH) / 253);
+const { width = 150, glitch = 'hover', label = 'dystans.' } = Astro.props;
+const style = typeof width === 'number' ? `width:${width}px` : `width:${width}`;
 ---
-<svg width={width} height={height} viewBox={`0 0 253 ${vbH}`} role="img" aria-label="dystans.life">
-  <rect x="0" y="64" width="253" height="9" fill="#F2B544"></rect>
-  <rect x="0" y="76" width="253" height="7" fill="#E0762F"></rect>
-  <rect x="0" y="86" width="253" height="5" fill="#B8432F"></rect>
-  <path
-    transform="translate(-1.98 62)"
-    d={WORD_PATH}
-    fill="#FFFFFF"
-    stroke={bg}
-    stroke-width="7"
-    stroke-linejoin="round"
-    paint-order="stroke"
-  ></path>
-  {variant === 'full' && (
-    <text
-      x="0"
-      y="110"
-      textLength="253"
-      lengthAdjust="spacing"
-      font-family="Inter Variable, Inter, sans-serif"
-      font-weight="600"
-      font-size="11"
-      fill="#E9E4D6"
-    >DYSTANS.LIFE</text>
-  )}
+<svg class={`neon-logo neon-logo--${glitch}`} style={style} viewBox="-6 2 292 84" role="img" aria-label={label}>
+  <g class="ghost ghost--m" transform="translate(-3.5 62)"><path d={WORD_PATH}></path></g>
+  <g class="ghost ghost--c" transform="translate(-0.5 62)"><path d={WORD_PATH}></path></g>
+  <g class="tube" transform="translate(-1.98 62)"><path d={WORD_PATH}></path></g>
+  <g class="slice" transform="translate(-1.98 62)"><path d={WORD_PATH}></path></g>
+  <circle class="dot" cx="266" cy="56" r="6.5"></circle>
 </svg>
+
+<style>
+  .neon-logo { display: block; height: auto; overflow: visible; }
+  .tube path {
+    fill: rgba(60, 255, 150, 0.07);
+    stroke: var(--neon);
+    stroke-width: 1.6px;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+  .tube { filter: drop-shadow(0 0 2px #5dff9f) drop-shadow(0 0 8px var(--neon-glow)) drop-shadow(0 0 22px #00c968); }
+  .ghost path { fill: none; stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: 0.45; mix-blend-mode: screen; }
+  .ghost--m path { stroke: #ff3df0; }
+  .ghost--c path { stroke: #00e5ff; }
+  .slice path { fill: #c8ffe0; clip-path: inset(0 0 100% 0); }
+  .dot { fill: var(--red); filter: drop-shadow(0 0 3px var(--red)) drop-shadow(0 0 10px #ff2a1a); }
+
+  .neon-logo--auto .tube { animation: flicker 7s infinite; }
+  .neon-logo--auto .slice path { animation: glitch 5s infinite steps(1); }
+  .neon-logo--auto .ghost--m path { animation: jitter 5s infinite steps(1); }
+  .neon-logo--hover:hover .slice path { animation: glitch 0.7s 1 steps(1); }
+  .neon-logo--none .ghost { display: none; }
+
+  @keyframes flicker { 0%, 18%, 22%, 61%, 65%, 100% { opacity: 1; } 20%, 63% { opacity: 0.6; } }
+  @keyframes glitch {
+    0%, 88%, 100% { transform: translateX(0); clip-path: inset(0 0 100% 0); }
+    89% { transform: translateX(-7px); clip-path: inset(12% 0 62% 0); }
+    91% { transform: translateX(5px); clip-path: inset(48% 0 30% 0); }
+    93% { transform: translateX(-4px); clip-path: inset(70% 0 8% 0); }
+    95% { transform: translateX(3px); clip-path: inset(30% 0 50% 0); }
+  }
+  @keyframes jitter { 0%, 88%, 100% { transform: translateX(0); } 90% { transform: translateX(-5px); } 94% { transform: translateX(2px); } }
+</style>

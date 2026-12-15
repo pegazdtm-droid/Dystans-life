@@ -1,7 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 import PostRow from '../components/PostRow.astro';
+import las from '../assets/las-poziomy.jpg';
 import { getPosts } from '../lib/posts';
 import { CATEGORIES, TYPES, SITE, readingMinutes } from '../site';
 
@@ -10,28 +12,33 @@ const featured = posts.find((p) => p.data.featured) ?? posts[0];
 const rest = posts.filter((p) => p !== featured).slice(0, 8);
 ---
 <Base>
+  <!-- Hero: nocny las -->
+  <section class="hero">
+    <Image class="hero-img" src={las} alt="" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="fog fog--1" aria-hidden="true"></div>
+    <div class="fog fog--2" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 class="sr-only">dystans.life</h1>
+      <Logo width="min(720px, 84vw)" glitch="auto" />
+      <div class="stripes hero-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="hero-tag">{SITE.tagline}</p>
+    </div>
+    <a class="scroll-cue" href="#start" aria-label="Przewiń do tekstów">▼</a>
+  </section>
+
   {featured && (
-    <section class="wrap hero">
-      <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
-          {CATEGORIES[featured.data.category].name} · {TYPES[featured.data.type]}
-        </div>
-        <h1 class="display hero-title"><a href={`/${featured.id}`}>{featured.data.title}</a></h1>
-        <p class="lead">{featured.data.lead}</p>
-        <div class="hero-meta">
-          <span class="meta">{readingMinutes(featured.body)} min drogi</span>
-          <a class="link-underline" href={`/${featured.id}`}>Czytaj dalej</a>
-        </div>
+    <section id="start" class="wrap featured">
+      <div class="eyebrow">
+        <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
+        {CATEGORIES[featured.data.category].name} · {TYPES[featured.data.type]}
       </div>
-      {featured.data.cover ? (
-        <Image class="hero-img" src={featured.data.cover} alt={featured.data.coverAlt ?? ''} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 560px" />
-      ) : (
-        <div class="hero-img hero-art" aria-hidden="true">
-          <span class="sun"></span>
-          <span class="stripes"><span></span><span></span><span></span></span>
-        </div>
-      )}
+      <h2 class="display f-title"><a href={`/${featured.id}`}>{featured.data.title}</a></h2>
+      <p class="lead f-lead">{featured.data.lead}</p>
+      <div class="f-meta">
+        <span class="meta">{readingMinutes(featured.body)} min drogi</span>
+        <a class="link-underline" href={`/${featured.id}`}>Czytaj ▸</a>
+      </div>
     </section>
   )}
 
@@ -46,9 +53,9 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
     <div class="wrap">
       <h2 class="section-label">Cztery kierunki</h2>
       <div class="dirs-grid">
-        {Object.entries(CATEGORIES).map(([slug, c]) => (
+        {Object.entries(CATEGORIES).map(([slug, c], i) => (
           <a href={`/${slug}`} class="dir">
-            <span class="dir-bar" style={`background:${c.color}`}></span>
+            <span class="dir-num">0{i + 1}</span>
             <span class="dir-name">{c.name}</span>
             <span class="dir-desc">{c.desc}</span>
           </a>
@@ -56,29 +63,48 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
       </div>
     </div>
   </section>
-
-  <p class="wrap motto">{SITE.tagline}</p>
 </Base>
 
 <style>
-  .hero { display: flex; flex-wrap: wrap; gap: 48px 56px; align-items: center; padding-block: 80px 64px; }
-  .hero-copy { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-  .hero-title { font-size: clamp(38px, 5.2vw, 58px); }
-  .hero-title a { color: inherit; }
-  .hero-meta { display: flex; align-items: center; gap: 20px; }
-  .hero-img { flex: 1 1 420px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; }
-  .hero-art { position: relative; background: var(--green); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-  .hero-art .sun { position: absolute; left: 50%; bottom: 39px; width: 38%; aspect-ratio: 2 / 1; transform: translateX(-50%); border-radius: 999px 999px 0 0; background: var(--sun2); opacity: .9; }
-  .hero-art .stripes { position: relative; }
-  .hero-art .stripes > span { height: 10px !important; }
-  .list { padding-block: 16px 80px; }
-  .dirs { background: var(--paper-2); padding-block: 72px; }
-  .dirs .section-label { margin-bottom: 32px; }
-  .dirs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
-  .dir { display: flex; flex-direction: column; gap: 10px; color: var(--ink); }
-  .dir-bar { height: 4px; width: 40px; }
-  .dir-name { font-family: var(--display); font-size: 32px; color: var(--green); }
-  .dir-desc { font-family: var(--text); font-size: 18px; line-height: 1.45; color: #4a564f; }
-  .dir:hover .dir-name { color: var(--sun3); }
-  .motto { margin: 0 auto; padding-block: 56px; text-align: center; font-family: var(--display); font-size: clamp(22px, 3vw, 28px); color: var(--green); }
+  .hero { position: relative; min-height: min(92vh, 900px); display: flex; align-items: center; justify-content: center; overflow: hidden; background: #050806; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transform-origin: 60% 60%; }
+  @supports (animation-timeline: scroll()) {
+    .hero-img { animation: zoom-out linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    @keyframes zoom-out { from { transform: scale(1.14); } to { transform: scale(1); } }
+  }
+  .hero-shade {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(8, 12, 10, .25) 0%, rgba(8, 12, 10, .7) 75%),
+      linear-gradient(180deg, rgba(8, 12, 10, .55) 0%, rgba(8, 12, 10, .2) 45%, rgba(13, 18, 16, 1) 100%);
+  }
+  .fog { position: absolute; left: -15%; right: -15%; pointer-events: none; filter: blur(14px); animation: drift 22s ease-in-out infinite alternate; }
+  .fog--1 { bottom: 18%; height: 30%; background: linear-gradient(180deg, transparent, rgba(200, 230, 215, .10) 50%, transparent); }
+  .fog--2 { bottom: 0; height: 32%; background: linear-gradient(0deg, rgba(210, 235, 220, .14), transparent); animation-duration: 30s; animation-direction: alternate-reverse; }
+  @keyframes drift { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+
+  .hero-content { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 120px 20px 140px; text-align: center; }
+  .hero-stripes { width: min(560px, 70vw); }
+  .hero-tag { margin: 0; font-family: var(--mono); font-size: clamp(22px, 3vw, 32px); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); text-shadow: 0 0 14px rgba(0,0,0,.8); }
+  .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 24px; color: var(--ink-soft); animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+
+  .featured { padding-block: 72px 56px; display: flex; flex-direction: column; gap: 22px; max-width: 980px; margin-left: max(32px, calc((100vw - 1200px) / 2)); }
+  .f-title { font-size: clamp(40px, 6vw, 72px); }
+  .f-title a { color: inherit; }
+  .f-title a:hover { color: #ffe3a8; text-shadow: 0 0 24px rgba(242,181,68,.3); }
+  .f-lead { max-width: 52ch; }
+  .f-meta { display: flex; align-items: center; gap: 24px; }
+
+  .list { padding-block: 24px 96px; }
+
+  .dirs { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 80px; }
+  .dirs .section-label { margin-bottom: 36px; }
+  .dirs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .dir { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--bg-2); color: var(--ink); transition: background .3s; }
+  .dir:hover { background: var(--bg-3); }
+  .dir-num { font-family: var(--mono); font-size: 22px; color: var(--ember); letter-spacing: 0.1em; }
+  .dir-name { font-family: var(--display); font-size: 34px; color: var(--ink-strong); transition: text-shadow .3s, color .3s; }
+  .dir:hover .dir-name { color: #ffe3a8; text-shadow: 0 0 18px rgba(242,181,68,.4); }
+  .dir-desc { font-family: var(--text); font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
 </style>

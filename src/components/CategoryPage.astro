@@ -11,7 +11,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === slug);
 ---
 <Base title={cat.name} description={cat.desc}>
   <section class="wrap head">
-    <span class="bar" style={`background:${cat.color}`}></span>
+    <span class="bar" style={`background:${cat.color};color:${cat.color}`}></span>
     <h1 class="display">{cat.name}</h1>
     <p class="lead">{cat.desc}</p>
   </section>
@@ -24,8 +24,8 @@ const posts = (await getPosts()).filter((p) => p.data.category === slug);
 
 <style>
   .head { padding-block: 80px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin-left: 0; }
-  .bar { width: 48px; height: 5px; }
-  h1 { font-size: clamp(44px, 7vw, 72px); color: var(--green); }
+  .bar { width: 56px; height: 3px; box-shadow: 0 0 12px currentColor; }
+  h1 { font-size: clamp(44px, 7vw, 80px); color: var(--ink-strong); }
   .list { padding-bottom: 88px; }
   .empty { font-family: var(--text); font-size: 20px; color: var(--muted); padding: 28px 0; border-top: 1px solid var(--line); margin: 0; }
 </style>
