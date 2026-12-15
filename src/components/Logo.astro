@@ -35,13 +35,20 @@ const style = typeof width === 'number' ? `width:${width}px` : `width:${width}`;
   .slice path { fill: #c8ffe0; clip-path: inset(0 0 100% 0); }
   .dot { fill: var(--red); filter: drop-shadow(0 0 3px var(--red)) drop-shadow(0 0 10px #ff2a1a); }
 
-  .neon-logo--auto .tube { animation: flicker 7s infinite; }
+  .neon-logo--auto .tube { animation: crt 4.2s infinite; }
+  .neon-logo--auto .dot { animation: crt 4.2s infinite 0.07s; }
   .neon-logo--auto .slice path { animation: glitch 5s infinite steps(1); }
   .neon-logo--auto .ghost--m path { animation: jitter 5s infinite steps(1); }
   .neon-logo--hover:hover .slice path { animation: glitch 0.7s 1 steps(1); }
   .neon-logo--none .ghost { display: none; }
 
-  @keyframes flicker { 0%, 18%, 22%, 61%, 65%, 100% { opacity: 1; } 20%, 63% { opacity: 0.6; } }
+  /* Delikatne migotanie jak na telewizorze kineskopowym */
+  @keyframes crt {
+    0% { opacity: 1; } 4% { opacity: .95; } 8% { opacity: 1; } 13% { opacity: .97; } 17% { opacity: .92; }
+    22% { opacity: 1; } 34% { opacity: .96; } 38% { opacity: 1; } 52% { opacity: .98; }
+    61% { opacity: .74; } 62% { opacity: 1; } 63.5% { opacity: .82; } 65% { opacity: 1; }
+    77% { opacity: .96; } 83% { opacity: 1; } 91% { opacity: .94; } 100% { opacity: 1; }
+  }
   @keyframes glitch {
     0%, 88%, 100% { transform: translateX(0); clip-path: inset(0 0 100% 0); }
     89% { transform: translateX(-7px); clip-path: inset(12% 0 62% 0); }
