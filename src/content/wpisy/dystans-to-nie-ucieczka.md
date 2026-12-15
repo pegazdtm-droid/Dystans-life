@@ -1,7 +1,7 @@
 ---
 title: Dystans to nie ucieczka
 lead: Z zewnątrz wyglądają tak samo — spakowany plecak, wyciszony telefon, droga przed sobą. Różnią się kierunkiem.
-category: glowa
+category: dlaczego
 type: esej
 date: 2026-12-15
 featured: true

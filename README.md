@@ -20,12 +20,12 @@ Strona sama je zmniejszy i przytnie pod telefon i komputer.
 
 ## Działy
 
-| Plik `category` | Dział  | Adres            |
-|-----------------|--------|------------------|
-| `droga`         | Droga  | dystans.life/droga |
-| `glowa`         | Głowa  | dystans.life/glowa |
-| `jak`           | Jak    | dystans.life/jak   |
-| `zycie`         | Życie  | dystans.life/zycie |
+| Plik `category` | Dział      | Adres                 |
+|-----------------|-----------|-----------------------|
+| `dokad`         | dokąd.    | dystans.life/dokad    |
+| `dlaczego`      | dlaczego. | dystans.life/dlaczego |
+| `jak`           | jak.      | dystans.life/jak      |
+| `tutaj`         | tutaj.    | dystans.life/tutaj    |
 
 ## Ważne strony
 

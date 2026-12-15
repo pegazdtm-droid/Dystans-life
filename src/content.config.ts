@@ -10,7 +10,7 @@ const wpisy = defineCollection({
     z.object({
       title: z.string(),
       lead: z.string(),
-      category: z.enum(['droga', 'glowa', 'jak', 'zycie']),
+      category: z.enum(['dokad', 'dlaczego', 'jak', 'tutaj']),
       type: z.enum(['esej', 'poradnik', 'fotoreportaz']).default('esej'),
       date: z.coerce.date(),
       cover: image().optional(),

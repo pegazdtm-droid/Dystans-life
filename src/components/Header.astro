@@ -10,9 +10,8 @@ const path = Astro.url.pathname;
     </a>
     <nav aria-label="Główna nawigacja">
       {Object.entries(CATEGORIES).map(([slug, c]) => (
-        <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined}>{c.name}</a>
+        <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined}>{c.name}<span class="rdot" aria-hidden="true"></span></a>
       ))}
-      <a href="/o-mnie" aria-current={path === '/o-mnie' ? 'page' : undefined}>O mnie</a>
       <a href="#newsletter" class="btn nav-cta">List z drogi</a>
     </nav>
   </div>
@@ -28,14 +27,14 @@ const path = Astro.url.pathname;
   }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 16px; }
   .logo-link { display: block; line-height: 0; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 15px; font-weight: 500; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; font-family: var(--mono); font-size: 26px; line-height: 1; letter-spacing: 0.04em; }
   nav a { color: var(--ink-soft); }
   nav a:hover, nav a[aria-current='page'] { color: var(--ink-strong); text-shadow: 0 0 12px rgba(242,181,68,.5); }
-  .nav-cta { min-height: 38px; padding: 0 14px; font-size: 19px; color: #ffd27a !important; }
+  .nav-cta { min-height: 38px; padding: 0 14px; font-size: 20px; letter-spacing: 0.12em; color: #ffd27a !important; }
   .nav-cta:hover { color: var(--bg) !important; }
   @media (max-width: 640px) {
     .bar { padding-block: 12px; }
-    nav { gap: 6px 16px; font-size: 14px; }
+    nav { gap: 6px 20px; font-size: 23px; }
     .nav-cta { display: none; }
   }
 </style>

@@ -3,7 +3,7 @@
 # Nazwa pliku = adres wpisu, np. „plecak-na-3-dni.md” → dystans.life/plecak-na-3-dni
 title: Tytuł wpisu
 lead: Jedno–dwa zdania zachęty pod tytułem.
-category: droga        # droga | glowa | jak | zycie
+category: dokad        # dokad | dlaczego | jak | tutaj
 type: esej             # esej | poradnik | fotoreportaz
 date: 2026-12-31
 # cover: ./zdjecia/nazwa-zdjecia.jpg   # zdjęcie otwierające (wrzuć je do src/content/wpisy/zdjecia/)

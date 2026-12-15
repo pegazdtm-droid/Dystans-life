@@ -99,6 +99,13 @@ a:hover { color: #ffd27a; }
 }
 .btn:hover { color: var(--bg); background: var(--amber); box-shadow: 0 0 18px rgba(242,181,68,.55); }
 
+/* Czerwona kropka jak w logo */
+.rdot {
+  display: inline-block; width: .24em; height: .24em; margin-left: .08em; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 4px var(--red), 0 0 10px rgba(255,42,26,.7);
+  vertical-align: baseline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
