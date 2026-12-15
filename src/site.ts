@@ -5,7 +5,7 @@ export const SITE = {
   description:
     'Blog o podróżach, psychologii codzienności, praktycznych poradach i życiu — wszystko oglądane z dystansu.',
   author: '[PSEUDONIM]',
-  instagram: 'https://instagram.com/[TWOJ_PROFIL]',
+  instagram: 'https://www.instagram.com/dystans.life/',
   email: '[TWOJ_EMAIL]',
   // Adres formularza newslettera od dostawcy (np. MailerLite, Buttondown).
   // Dopóki jest pusty, przycisk zapisu prowadzi do wiadomości e-mail.
