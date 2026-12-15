@@ -8,12 +8,14 @@ import { SITE } from '../site';
       <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
       O mnie
     </div>
-    <h1 class="display">Piszę pod pseudonimem {SITE.author}.</h1>
+    <h1 class="display">Piszę jako {SITE.author}.</h1>
     <div class="prose">
       <p>[Tu kilka zdań o Tobie — kim jesteś w drodze, a nie z zawodu. Skąd wziął się pomysł na „dystans” i dla kogo piszesz.]</p>
       <p>[Dlaczego pseudonim: tekst ma bronić się sam, bez twarzy i nazwiska.]</p>
       <p>Na tej stronie rozbrajam rzeczywistość — podróże, głowę, codzienne wybory — i patrzę na nie z dystansu. Każdy tekst kończy się jedną rzeczą do zrobienia: <em>złap dystans</em>.</p>
-      <p>Najszybciej złapiesz mnie na <a href={SITE.instagram}>Instagramie</a> albo pod adresem <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p>
+        Najszybciej złapiesz mnie na <a href={SITE.instagram}>Instagramie (@dystans.life)</a>{SITE.email ? <> albo pod adresem <a href={`mailto:${SITE.email}`}>{SITE.email}</a></> : null}.
+      </p>
     </div>
   </article>
 </Base>

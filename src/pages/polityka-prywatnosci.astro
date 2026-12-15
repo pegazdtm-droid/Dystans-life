@@ -8,7 +8,7 @@ import { SITE } from '../site';
     <p class="note">Szkic do uzupełnienia przed startem — sprawdź go z prawnikiem lub gotowym generatorem polityki RODO i wpisz dane administratora.</p>
     <div class="prose">
       <h2>Administrator danych</h2>
-      <p>[Imię i nazwisko lub nazwa administratora, adres do korespondencji], kontakt: {SITE.email}.</p>
+      <p>[Imię i nazwisko lub nazwa administratora, adres do korespondencji], kontakt: {SITE.email || '[adres e-mail do kontaktu w sprawie danych]'}.</p>
       <h2>Newsletter „List z drogi”</h2>
       <p>Jeśli zapiszesz się na newsletter, przetwarzam Twój adres e-mail, żeby wysyłać Ci listy. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Możesz wypisać się w każdej chwili linkiem w stopce każdego listu. Listy wysyła [nazwa dostawcy newslettera].</p>
       <h2>Statystyki</h2>

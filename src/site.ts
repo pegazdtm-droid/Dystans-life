@@ -4,11 +4,12 @@ export const SITE = {
   tagline: 'Rozbrajamy rzeczywistość. Z dystansu.',
   description:
     'Blog o podróżach, psychologii codzienności, praktycznych poradach i życiu — wszystko oglądane z dystansu.',
-  author: '[PSEUDONIM]',
+  author: 'Ernest',
   instagram: 'https://www.instagram.com/dystans.life/',
-  email: '[TWOJ_EMAIL]',
+  // Adres kontaktowy — zostaw pusty, a strona go nie pokaże.
+  email: '',
   // Adres formularza newslettera od dostawcy (np. MailerLite, Buttondown).
-  // Dopóki jest pusty, przycisk zapisu prowadzi do wiadomości e-mail.
+  // Dopóki jest pusty, zamiast formularza jest zaproszenie na Instagram.
   newsletterAction: '',
 };
 
