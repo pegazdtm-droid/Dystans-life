@@ -26,7 +26,7 @@ const path = Astro.url.pathname;
   }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 16px; }
   .logo-link { display: block; line-height: 0; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-family: var(--mono); font-size: 24px; line-height: 1; letter-spacing: 0.05em; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-family: var(--mono); font-size: 23px; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; }
   nav a {
     padding: 8px 15px 7px; border: 1.5px solid var(--amber); border-radius: 3px; color: #ffd27a;
     box-shadow: 0 0 6px rgba(242,181,68,.45), inset 0 0 8px rgba(242,181,68,.15);
@@ -39,7 +39,7 @@ const path = Astro.url.pathname;
   }
   @media (max-width: 640px) {
     .bar { padding-block: 12px; }
-    nav { gap: 8px 10px; font-size: 21px; }
-    nav a { padding: 7px 11px 6px; }
+    nav { gap: 8px 8px; font-size: 19px; letter-spacing: 0.06em; }
+    nav a { padding: 7px 9px 6px; }
   }
 </style>
