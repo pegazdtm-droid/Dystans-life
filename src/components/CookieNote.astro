@@ -1,0 +1,52 @@
+---
+// Informacja o cookies. Strona nie używa ciasteczek reklamowych ani śledzących,
+// więc to tylko informacja (bez zgody). Zamknięcie zapamiętujemy w localStorage.
+---
+<div class="cookie-note" role="region" aria-label="Informacja o plikach cookies" hidden>
+  <p>
+    Ta strona nie używa ciasteczek reklamowych ani śledzących. Najwyżej technicznych, bez których nie działa.{" "}
+    <a href="/polityka-prywatnosci#cookies">Szczegóły</a>
+  </p>
+  <button type="button" class="cookie-ok">OK</button>
+</div>
+
+<script>
+  const KEY = 'dystans-cookies-ok';
+  const box = document.querySelector<HTMLElement>('.cookie-note');
+  let seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch {}
+  if (box && !seen) {
+    box.hidden = false;
+    box.querySelector('.cookie-ok')?.addEventListener('click', () => {
+      box.hidden = true;
+      try { localStorage.setItem(KEY, '1'); } catch {}
+    });
+  }
+</script>
+
+<style>
+  .cookie-note {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60;
+    width: min(680px, calc(100% - 24px));
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 16px 14px 20px;
+    background: rgba(13, 18, 16, 0.96); backdrop-filter: blur(6px);
+    border: 1px solid var(--line); border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .cookie-note[hidden] { display: none; }
+  p { margin: 0; flex: 1; font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+  .cookie-ok {
+    flex: none; cursor: pointer;
+    font-family: var(--mono); font-size: 20px; letter-spacing: 0.1em; line-height: 1;
+    padding: 8px 16px 7px; color: #ffd27a; background: transparent;
+    border: 1.5px solid var(--amber); border-radius: 3px;
+    box-shadow: 0 0 6px rgba(242,181,68,.45), inset 0 0 8px rgba(242,181,68,.15);
+  }
+  .cookie-ok:hover { background: rgba(242,181,68,.14); color: #fff1cf; }
+  @media (max-width: 640px) {
+    .cookie-note { bottom: 10px; gap: 12px; padding: 12px 12px 12px 14px; }
+    p { font-size: 13px; }
+  }
+</style>
