@@ -5,16 +5,13 @@ import { SITE } from '../site';
 <Base title="O mnie" description="Kto pisze dystans.life i po co.">
   <article class="col">
     <div class="eyebrow">
-      <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
       O mnie
     </div>
     <h1 class="display">Piszę jako {SITE.author}.</h1>
     <div class="prose">
-      <p>[Tu kilka zdań o Tobie — kim jesteś w drodze, a nie z zawodu. Skąd wziął się pomysł na „dystans” i dla kogo piszesz.]</p>
-      <p>[Dlaczego pseudonim: tekst ma bronić się sam, bez twarzy i nazwiska.]</p>
-      <p>Na tej stronie rozbrajam rzeczywistość — podróże, głowę, codzienne wybory — i patrzę na nie z dystansu. Każdy tekst kończy się jedną rzeczą do zrobienia: <em>złap dystans</em>.</p>
+      <p class="soon">już niebawem…</p>
       <p>
-        Najszybciej złapiesz mnie na <a href={SITE.instagram}>Instagramie (@dystans.life)</a>{SITE.email ? <> albo pod adresem <a href={`mailto:${SITE.email}`}>{SITE.email}</a></> : null}.
+        Do tego czasu najszybciej złapiesz mnie na <a href={SITE.instagram}>Instagramie (@dystans.life)</a>{SITE.email ? <> albo pod adresem <a href={`mailto:${SITE.email}`}>{SITE.email}</a></> : null}.
       </p>
     </div>
   </article>
@@ -26,5 +23,6 @@ import { SITE } from '../site';
   h1 { font-size: clamp(36px, 5vw, 52px); }
   .prose { font-family: var(--text); font-size: 21px; line-height: 1.75; color: var(--ink); }
   .prose p { margin: 0 0 24px; }
+  .soon { font-family: var(--mono); font-size: 30px; letter-spacing: 0.08em; color: var(--amber); text-shadow: 0 0 8px rgba(242,181,68,.4); }
   .prose a { text-decoration: underline; text-underline-offset: 3px; }
 </style>

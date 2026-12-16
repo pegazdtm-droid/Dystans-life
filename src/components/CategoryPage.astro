@@ -12,7 +12,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === slug);
 <Base title={cat.name} description={cat.desc}>
   <section class="wrap head">
     <span class="bar" style={`background:${cat.color};color:${cat.color}`}></span>
-    <h1 class="cat-title">{cat.name}<span class="rdot" aria-hidden="true"></span></h1>
+    <h1 class="cat-title">{cat.name}</h1>
     <p class="lead">{cat.desc}</p>
   </section>
   <section class="wrap list">
@@ -25,7 +25,7 @@ const posts = (await getPosts()).filter((p) => p.data.category === slug);
 <style>
   .head { padding-block: 80px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin-left: 0; }
   .bar { width: 56px; height: 3px; box-shadow: 0 0 12px currentColor; }
-  h1 { margin: 0; font-family: var(--mono); font-weight: 400; font-size: clamp(64px, 10vw, 120px); line-height: .9; color: var(--ink-strong); }
+  h1 { margin: 0; font-family: var(--mono); font-weight: 400; font-size: clamp(52px, 8vw, 96px); line-height: .95; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-strong); }
   .list { padding-bottom: 88px; }
   .empty { font-family: var(--mono); font-size: 30px; letter-spacing: 0.08em; color: var(--amber); text-shadow: 0 0 8px rgba(242,181,68,.4); padding: 28px 0; border-top: 1px solid var(--line); margin: 0; }
 </style>

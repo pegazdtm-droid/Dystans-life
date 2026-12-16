@@ -30,5 +30,5 @@ export const TYPES = {
 /** Czas czytania w minutach — ok. 200 słów na minutę. */
 export function readingMinutes(body: string = ''): number {
   const words = body.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
+  return Math.max(1, Math.ceil(words / 180));
 }

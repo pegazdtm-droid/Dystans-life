@@ -23,13 +23,12 @@ const related = [
 const ogImage = d.cover?.src;
 ---
 <Base title={d.title} description={d.lead} image={ogImage} type="article">
-  <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
   <article>
     <header class="head">
       <div class="eyebrow eyebrow--cat">
-        <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span><a href={`/${d.category}`}>{cat.name}<span class="rdot" aria-hidden="true"></span></a></span>
+        <span><a href={`/${d.category}`}>{cat.name}</a></span>
       </div>
       <h1 class="display title">{d.title}</h1>
       <p class="lead dek">{d.lead}</p>
@@ -67,8 +66,8 @@ const ogImage = d.cover?.src;
       <div class="author">
         <img src="/avatar.svg" alt="" width="64" height="64" />
         <div>
-          <a href="/o-mnie" class="author-name">{SITE.author}</a>
-          <p>Piszę z drogi i o drodze. <a href="/o-mnie">Więcej o mnie</a>.</p>
+          <span class="author-name">{SITE.author}</span>
+          <p>Piszę pod pseudonimem. Reszta wynika z tekstów.</p>
         </div>
       </div>
     </div>
@@ -108,10 +107,7 @@ const ogImage = d.cover?.src;
 
 <style>
   .progress { position: sticky; top: 71px; z-index: 10; width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
-  .progress span { height: 3px; }
-  .progress span:nth-child(1) { background: #ffd27a; box-shadow: 0 0 8px var(--amber); }
-  .progress span:nth-child(2) { background: #ff9a5c; box-shadow: 0 0 8px var(--ember); }
-  .progress span:nth-child(3) { background: #ff7a62; box-shadow: 0 0 8px var(--rust); }
+  .progress span { height: 2px; background: #ffd27a; box-shadow: 0 0 8px var(--amber); }
 
   .head { max-width: 760px; margin: 0 auto; padding: 72px 32px 48px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
   .title { font-size: clamp(38px, 6vw, 60px); }
@@ -147,8 +143,8 @@ const ogImage = d.cover?.src;
 
   .author { margin: 48px 0 0; padding-top: 28px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 18px; }
   .author img { border-radius: 50%; flex: 0 0 64px; }
-  .author-name { font-weight: 600; color: var(--ink-strong); }
-  .author p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .author-name { font-family: var(--mono); font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-strong); }
+  .author p { margin: 2px 0 0; font-size: 17px; color: var(--muted); }
 
   .related { padding-block: 88px 96px; }
   .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 48px; }

@@ -38,24 +38,21 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
   {featured && (
     <section id="start" class="wrap featured">
       <div class="eyebrow eyebrow--cat">
-        <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
-        <a href={`/${featured.data.category}`}>{CATEGORIES[featured.data.category].name}<span class="rdot" aria-hidden="true"></span></a>
+        <a href={`/${featured.data.category}`}>{CATEGORIES[featured.data.category].name}</a>
       </div>
       <h2 class="display f-title"><a href={`/${featured.id}`}>{featured.data.title}</a></h2>
       <p class="lead f-lead">{featured.data.lead}</p>
       <div class="f-meta">
         <span class="meta">{readingMinutes(featured.body)} min drogi</span>
-        <a class="link-underline" href={`/${featured.id}`}>Czytaj ▸</a>
+        <a class="btn" href={`/${featured.id}`}>Czytaj</a>
       </div>
     </section>
   )}
 
-  {(
+  {rest.length > 0 && (
     <section class="wrap list">
-      <h2 class="section-label">Ostatnio w drodze</h2>
-      {rest.length > 0
-        ? rest.map((post) => <PostRow post={post} />)
-        : <p class="soon">już niebawem…</p>}
+      <h2 class="section-label">Najnowsze</h2>
+      {rest.map((post) => <PostRow post={post} />)}
     </section>
   )}
 
@@ -66,7 +63,7 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
         {Object.entries(CATEGORIES).map(([slug, c], i) => (
           <a href={`/${slug}`} class="dir">
             <span class="dir-num">0{i + 1}</span>
-            <span class="dir-name">{c.name}<span class="rdot" aria-hidden="true"></span></span>
+            <span class="dir-name">{c.name}</span>
             <span class="dir-desc">{c.desc}</span>
           </a>
         ))}
@@ -130,12 +127,12 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
   .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 24px; color: var(--ink-soft); animation: bob 2.4s ease-in-out infinite; }
   @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
 
-  .featured { position: relative; z-index: 3; padding-block: 72px 56px; display: flex; flex-direction: column; gap: 22px; max-width: 980px; margin-left: max(32px, calc((100vw - 1200px) / 2)); }
+  .featured { position: relative; z-index: 3; padding-block: 72px 88px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; max-width: 860px; margin-inline: auto; }
   .f-title { font-size: clamp(40px, 6vw, 72px); }
   .f-title a { color: inherit; }
   .f-title a:hover { color: #ffe3a8; text-shadow: 0 0 24px rgba(242,181,68,.3); }
   .f-lead { max-width: 52ch; }
-  .f-meta { display: flex; align-items: center; gap: 24px; }
+  .f-meta { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 6px; }
 
   .list { padding-block: 24px 96px; }
 
@@ -145,7 +142,7 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
   .dir { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--bg-2); color: var(--ink); transition: background .3s; }
   .dir:hover { background: var(--bg-3); }
   .dir-num { font-family: var(--mono); font-size: 22px; color: var(--ember); letter-spacing: 0.1em; }
-  .dir-name { font-family: var(--mono); font-size: 44px; line-height: 1; color: var(--ink-strong); transition: text-shadow .3s, color .3s; }
+  .dir-name { font-family: var(--mono); font-size: 34px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd27a; transition: text-shadow .3s, color .3s; }
   .dir:hover .dir-name { color: #ffe3a8; text-shadow: 0 0 18px rgba(242,181,68,.4); }
   .dir-desc { font-family: var(--text); font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
   .soon { margin: 0; padding: 28px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 30px; letter-spacing: 0.08em; color: var(--amber); text-shadow: 0 0 8px rgba(242,181,68,.4); }
