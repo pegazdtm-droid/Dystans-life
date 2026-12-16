@@ -38,8 +38,14 @@ const path = Astro.url.pathname;
     box-shadow: 0 0 10px rgba(242,181,68,.7), inset 0 0 12px rgba(242,181,68,.3);
   }
   @media (max-width: 640px) {
-    .bar { padding-block: 12px; }
-    nav { gap: 8px 8px; font-size: 19px; letter-spacing: 0.06em; }
-    nav a { padding: 7px 9px 6px; }
+    .bar { flex-wrap: nowrap; gap: 10px; padding-block: 12px; }
+    .logo-link :global(svg) { width: 92px !important; height: auto; }
+    nav { flex-wrap: nowrap; gap: 6px; font-size: 15px; letter-spacing: 0.03em; }
+    nav a { padding: 7px 7px 6px; border-width: 1.2px; }
+  }
+  @media (max-width: 370px) {
+    .logo-link :global(svg) { width: 78px !important; }
+    nav { gap: 5px; font-size: 14px; letter-spacing: 0.02em; }
+    nav a { padding: 6px 5px 5px; }
   }
 </style>
