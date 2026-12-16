@@ -50,10 +50,12 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
     </section>
   )}
 
-  {rest.length > 0 && (
+  {(
     <section class="wrap list">
       <h2 class="section-label">Ostatnio w drodze</h2>
-      {rest.map((post) => <PostRow post={post} />)}
+      {rest.length > 0
+        ? rest.map((post) => <PostRow post={post} />)
+        : <p class="soon">już niebawem…</p>}
     </section>
   )}
 
@@ -146,4 +148,5 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
   .dir-name { font-family: var(--mono); font-size: 44px; line-height: 1; color: var(--ink-strong); transition: text-shadow .3s, color .3s; }
   .dir:hover .dir-name { color: #ffe3a8; text-shadow: 0 0 18px rgba(242,181,68,.4); }
   .dir-desc { font-family: var(--text); font-size: 18px; line-height: 1.5; color: var(--ink-soft); }
+  .soon { margin: 0; padding: 28px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 30px; letter-spacing: 0.08em; color: var(--amber); text-shadow: 0 0 8px rgba(242,181,68,.4); }
 </style>
