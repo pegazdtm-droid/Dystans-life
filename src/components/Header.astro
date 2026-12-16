@@ -10,7 +10,7 @@ const path = Astro.url.pathname;
     </a>
     <nav aria-label="Główna nawigacja">
       {Object.entries(CATEGORIES).map(([slug, c]) => (
-        <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined}>{c.name}</a>
+        <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined} data-scramble>{c.name}</a>
       ))}
     </nav>
   </div>

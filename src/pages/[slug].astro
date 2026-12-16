@@ -152,4 +152,22 @@ const ogImage = d.cover?.src;
   .rel-cat { font-family: var(--mono); font-size: 21px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
   .rel-title { font-family: var(--display); font-size: 28px; line-height: 1.2; color: var(--ink-strong); }
   .rel:hover .rel-title { color: #ffe3a8; text-shadow: 0 0 18px rgba(242,181,68,.35); }
+  /* Ostrość z dystansu: tekst ostry tylko w środku ekranu */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .prose > :global(*) {
+        animation-name: focus-pull;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: view();
+      }
+    }
+  }
+  @keyframes focus-pull {
+    0%   { filter: blur(2.5px); opacity: .45; }
+    28%  { filter: blur(0px); opacity: 1; }
+    72%  { filter: blur(0px); opacity: 1; }
+    100% { filter: blur(2.5px); opacity: .45; }
+  }
 </style>

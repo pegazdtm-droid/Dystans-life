@@ -102,6 +102,27 @@ a:hover { color: #ffd27a; }
 }
 .btn:hover { background: rgba(242,181,68,.14); color: #fff1cf; box-shadow: 0 0 10px rgba(242,181,68,.7), inset 0 0 12px rgba(242,181,68,.3); }
 
+/* Przejścia między stronami: przełączanie kanału w kineskopie */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .5s; }
+  ::view-transition-old(root) { animation: tv-off .24s cubic-bezier(.6,0,.9,.4) both; }
+  ::view-transition-new(root) { animation: tv-on .3s cubic-bezier(.1,.6,.3,1) .2s both; }
+  .site-header { view-transition-name: header; }
+  ::view-transition-group(header), ::view-transition-group(odo) { animation: none; }
+}
+@keyframes tv-off {
+  0%   { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
+  60%  { transform: scale(1, .006); filter: brightness(3); opacity: 1; }
+  100% { transform: scale(0, .006); filter: brightness(4); opacity: 0; }
+}
+@keyframes tv-on {
+  0%   { transform: scale(0, .006); filter: brightness(4); opacity: 0; }
+  40%  { transform: scale(1, .006); filter: brightness(3); opacity: 1; }
+  100% { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
+}
+html:active-view-transition { background: #000; }
+
 /* Logo wplecione w tekst */
 a.logo-inline {
   font-family: var(--display); font-size: 1.12em; line-height: 1; white-space: nowrap;

@@ -1,0 +1,32 @@
+---
+// Drobne efekty globalne: dekodowanie napisów w menu (hover/focus).
+---
+<script>
+  const CHARS = 'ABCDEFGHIJKLMNOPRSTUWYZ0123456789#%&*/<>';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => {
+      const original = el.textContent ?? '';
+      let raf = 0;
+      const run = () => {
+        cancelAnimationFrame(raf);
+        const start = performance.now();
+        const DURATION = 420;
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - start) / DURATION);
+          const revealed = Math.floor(p * original.length);
+          let out = '';
+          for (let i = 0; i < original.length; i++) {
+            const c = original[i];
+            out += i < revealed || c === ' ' ? c : CHARS[(Math.random() * CHARS.length) | 0];
+          }
+          el.textContent = out;
+          if (p < 1) raf = requestAnimationFrame(tick); else el.textContent = original;
+        };
+        raf = requestAnimationFrame(tick);
+      };
+      el.addEventListener('mouseenter', run);
+      el.addEventListener('focus', run);
+    });
+  }
+</script>
