@@ -14,10 +14,9 @@ export const SITE = {
 };
 
 export const CATEGORIES = {
-  dokad: { name: 'dokąd', color: 'var(--amber)', desc: 'Miejsca, do których warto dojść. Albo przynajmniej zgubić się po drodze z klasą.' },
-  dlaczego: { name: 'dlaczego', color: 'var(--ember)', desc: 'Głowa od środka. Pytania, na które odpowiedź bywa niewygodna. I dobrze.' },
-  jak: { name: 'jak', color: 'var(--rust)', desc: 'Instrukcje bez motywacyjnych bzdur. Działa albo nie działa.' },
-  tutaj: { name: 'tutaj', color: 'var(--neon)', desc: 'Rzeczy, rytuały, codzienność. Życie dzieje się teraz, nie od poniedziałku.' },
+  perspektywa: { name: 'perspektywa', color: 'var(--amber)', desc: 'Jedna sytuacja, inny punkt widzenia. Z daleka, z czyjegoś miejsca albo z przyszłości.' },
+  praktyka: { name: 'praktyka', color: 'var(--ember)', desc: 'Co z tym zrobić. Konkret, bez motywacyjnych bzdur. Działa albo nie działa.' },
+  miejsca: { name: 'miejsca', color: 'var(--rust)', desc: 'Miejsca, do których warto dojść. Albo przynajmniej zgubić się po drodze z klasą.' },
 } as const;
 
 export type CategoryKey = keyof typeof CATEGORIES;

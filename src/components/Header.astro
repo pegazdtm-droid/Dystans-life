@@ -10,9 +10,8 @@ const path = Astro.url.pathname;
     </a>
     <nav aria-label="Główna nawigacja">
       {Object.entries(CATEGORIES).map(([slug, c]) => (
-        <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined}>{c.name}<span class="rdot" aria-hidden="true"></span></a>
+        <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined}>{c.name}</a>
       ))}
-      <a href="#newsletter" class="btn nav-cta">List z drogi</a>
     </nav>
   </div>
 </header>
@@ -27,14 +26,20 @@ const path = Astro.url.pathname;
   }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-block: 16px; }
   .logo-link { display: block; line-height: 0; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; font-family: var(--mono); font-size: 26px; line-height: 1; letter-spacing: 0.04em; }
-  nav a { color: var(--ink-soft); }
-  nav a:hover, nav a[aria-current='page'] { color: var(--ink-strong); text-shadow: 0 0 12px rgba(242,181,68,.5); }
-  .nav-cta { min-height: 38px; padding: 0 14px; font-size: 20px; letter-spacing: 0.12em; color: #ffd27a !important; }
-  .nav-cta:hover { color: var(--bg) !important; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-family: var(--mono); font-size: 24px; line-height: 1; letter-spacing: 0.05em; }
+  nav a {
+    padding: 8px 15px 7px; border: 1.5px solid var(--amber); border-radius: 3px; color: #ffd27a;
+    box-shadow: 0 0 6px rgba(242,181,68,.45), inset 0 0 8px rgba(242,181,68,.15);
+    text-shadow: 0 0 6px rgba(242,181,68,.55);
+    transition: background .2s, color .2s, box-shadow .2s;
+  }
+  nav a:hover, nav a[aria-current='page'] {
+    background: rgba(242,181,68,.14); color: #fff1cf;
+    box-shadow: 0 0 10px rgba(242,181,68,.7), inset 0 0 12px rgba(242,181,68,.3);
+  }
   @media (max-width: 640px) {
     .bar { padding-block: 12px; }
-    nav { gap: 6px 20px; font-size: 23px; }
-    .nav-cta { display: none; }
+    nav { gap: 8px 10px; font-size: 21px; }
+    nav a { padding: 7px 11px 6px; }
   }
 </style>
