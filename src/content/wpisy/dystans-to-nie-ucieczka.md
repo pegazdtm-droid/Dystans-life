@@ -4,7 +4,8 @@ lead: Z zewnątrz wyglądają tak samo — spakowany plecak, wyciszony telefon, 
 category: perspektywa
 type: esej
 date: 2026-12-15
-featured: true
+featured: false
+draft: true
 short:
   - Ucieczka to ruch „od” — od rozmowy, decyzji, problemu.
   - Dystans to ruch „ku” — ku miejscu, z którego lepiej widać całość.

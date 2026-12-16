@@ -100,6 +100,17 @@ a:hover { color: #ffd27a; }
 }
 .btn:hover { color: var(--bg); background: var(--amber); box-shadow: 0 0 18px rgba(242,181,68,.55); }
 
+/* Logo wplecione w tekst */
+a.logo-inline {
+  font-family: var(--display); font-size: 1.12em; line-height: 1; white-space: nowrap;
+  color: var(--neon); text-decoration: none !important;
+  text-shadow: 0 0 4px rgba(34,255,134,.8), 0 0 12px rgba(34,255,134,.45);
+}
+.logo-inline-dot {
+  display: inline-block; width: .2em; height: .2em; margin-left: .06em; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 4px var(--red), 0 0 10px rgba(255,42,26,.7);
+}
+
 /* Czerwona kropka jak w logo */
 .rdot {
   display: inline-block; width: .24em; height: .24em; margin-left: .08em; border-radius: 50%;
