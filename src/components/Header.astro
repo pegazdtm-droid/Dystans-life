@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
       {Object.entries(CATEGORIES).map(([slug, c]) => (
         <a href={`/${slug}`} aria-current={path === `/${slug}` ? 'page' : undefined}>{c.name}<span class="rdot" aria-hidden="true"></span></a>
       ))}
-      <a href="#newsletter" class="btn nav-cta">List z drogi</a>
+      <a href="#newsletter" class="btn nav-cta">pocztówka.</a>
     </nav>
   </div>
 </header>

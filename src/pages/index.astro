@@ -25,7 +25,7 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
       </div>
       <p class="hero-tag">złap dystans<span class="rdot" aria-hidden="true"></span></p>
     </div>
-    <a class="scroll-cue" href="#start" aria-label="Przewiń do tekstów">▼</a>
+    <a class="scroll-cue" href="#start" aria-label="Przewiń do tekstów"><span class="cue-txt">niżej jest ciszej.</span>▼</a>
   </section>
 
   <!-- Mgła między zdjęciem a treścią, z odbiciem zielonego światła logo -->
@@ -40,26 +40,27 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
       <div class="eyebrow eyebrow--cat">
         <span class="stripes stripes--mini" aria-hidden="true"><span></span><span></span><span></span></span>
         <a href={`/${featured.data.category}`}>{CATEGORIES[featured.data.category].name}<span class="rdot" aria-hidden="true"></span></a>
+        {featured.data.gdzie && <span class="coords">{featured.data.gdzie}</span>}
       </div>
       <h2 class="display f-title"><a href={`/${featured.id}`}>{featured.data.title}</a></h2>
       <p class="lead f-lead">{featured.data.lead}</p>
       <div class="f-meta">
-        <span class="meta">{readingMinutes(featured.body)} min drogi</span>
-        <a class="link-underline" href={`/${featured.id}`}>Czytaj ▸</a>
+        <span class="meta">{featured.data.nr && `nr ${String(featured.data.nr).padStart(3, "0")} · `}{readingMinutes(featured.body)} min drogi</span>
+        <a class="link-underline" href={`/${featured.id}`}>wejdź.</a>
       </div>
     </section>
   )}
 
   {rest.length > 0 && (
     <section class="wrap list">
-      <h2 class="section-label">Ostatnio w drodze</h2>
+      <h2 class="section-label">świeże ślady.</h2>
       {rest.map((post) => <PostRow post={post} />)}
     </section>
   )}
 
   <section class="dirs">
     <div class="wrap">
-      <h2 class="section-label">Cztery pytania</h2>
+      <h2 class="section-label">rozstaje.</h2>
       <div class="dirs-grid">
         {Object.entries(CATEGORIES).map(([slug, c], i) => (
           <a href={`/${slug}`} class="dir">
@@ -125,7 +126,9 @@ const rest = posts.filter((p) => p !== featured).slice(0, 8);
 
   .hero-content { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 120px 20px 140px; text-align: center; }
   .hero-tag { margin: 0; font-family: var(--mono); font-size: clamp(22px, 3vw, 32px); letter-spacing: 0.14em; color: var(--ink); text-shadow: 0 0 14px rgba(0,0,0,.8); }
-  .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 24px; color: var(--ink-soft); animation: bob 2.4s ease-in-out infinite; }
+  .cue-txt { display: block; margin-bottom: 6px; font-size: 20px; letter-spacing: .14em; color: var(--muted); white-space: nowrap; }
+  .coords { flex-basis: 100%; margin-top: 2px; font-size: 20px; letter-spacing: .08em; color: var(--muted); }
+  .scroll-cue { text-align: center; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 24px; color: var(--ink-soft); animation: bob 2.4s ease-in-out infinite; }
   @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
 
   .featured { position: relative; z-index: 3; padding-block: 72px 56px; display: flex; flex-direction: column; gap: 22px; max-width: 980px; margin-left: max(32px, calc((100vw - 1200px) / 2)); }

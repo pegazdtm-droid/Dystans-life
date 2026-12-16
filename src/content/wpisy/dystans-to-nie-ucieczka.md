@@ -5,6 +5,9 @@ category: dlaczego
 type: esej
 date: 2026-12-15
 featured: true
+nr: 1
+gdzie: 49.68° N, 19.05° E
+zapis: pisane o 2:14, -3°C
 short:
   - Ucieczka to ruch „od” — od rozmowy, decyzji, problemu.
   - Dystans to ruch „ku” — ku miejscu, z którego lepiej widać całość.

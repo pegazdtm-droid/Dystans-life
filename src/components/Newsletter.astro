@@ -9,9 +9,9 @@ const action = SITE.newsletterAction;
   <div class="shade" aria-hidden="true"></div>
   <div class="wrap inner">
     <div class="copy">
-      <div class="label">▶ List z drogi</div>
-      <h2 class="display title">Czasem napiszę.</h2>
-      <p>Raz na jakiś czas list do skrzynki. Jeden tekst, jedno zdjęcie, jedna myśl. Bez spamu. Bez coachingu.</p>
+      <div class="label">▶ pocztówka.</div>
+      <h2 class="display title">Czasem wyślę pocztówkę.</h2>
+      <p>Bez zdjęcia z plaży. Jeden tekst, jedna myśl, czasem kadr. Bez spamu. Bez coachingu.</p>
     </div>
     {action ? (
       <form class="form" method="post" action={action}>
@@ -25,7 +25,7 @@ const action = SITE.newsletterAction;
     ) : (
       <div class="form">
         <a class="btn" href={SITE.instagram}>Obserwuj @dystans.life</a>
-        <small>Newsletter rusza wkrótce. Do tego czasu nowe teksty zapowiadam na Instagramie.</small>
+        <small>Skrzynka jeszcze zamknięta. Do tego czasu znaki daję na Instagramie.</small>
       </div>
     )}
   </div>

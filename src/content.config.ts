@@ -20,7 +20,10 @@ const wpisy = defineCollection({
       // „Wersja na 60 sekund” — 2–4 krótkie zdania na start wpisu.
       short: z.array(z.string()).optional(),
       // Blok „Złap dystans” na końcu wpisu — jedna rzecz do zrobienia.
-      zlapDystans: z.string().optional(),
+      nr: z.number().optional(),
+    gdzie: z.string().optional(),
+    zapis: z.string().optional(),
+    zlapDystans: z.string().optional(),
     }),
 });
 

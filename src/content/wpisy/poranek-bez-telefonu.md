@@ -2,6 +2,9 @@
 title: Poranek bez telefonu — jak zacząć i nie odpuścić po trzech dniach
 lead: Prosty plan na pierwszą godzinę dnia bez ekranu. Bez heroizmu, za to z kilkoma sztuczkami, które naprawdę pomagają.
 category: jak
+nr: 2
+gdzie: 50.19° N, 18.90° E
+zapis: pisane o 6:40, przed kawą
 type: poradnik
 date: 2026-12-14
 short:

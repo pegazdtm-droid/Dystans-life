@@ -2,13 +2,22 @@
 import Logo from './Logo.astro';
 import { SITE } from '../site';
 const year = new Date().getFullYear();
+const MYSLI = [
+  'nie wszystko, co daleko, jest dalej.',
+  'mapa to nie teren. ale pomaga.',
+  'najkrótsza droga rzadko jest najciekawsza.',
+  'cisza nie jest pusta.',
+  'im bliżej, tym mniej widać.',
+  'jutro też jest dzień. podobno.',
+  'koniec drogi. albo początek.',
+];
 ---
 <footer class="site-footer">
   <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="wrap inner">
     <div class="brand">
       <Logo width={180} glitch="hover" />
-      <span class="tag">{SITE.tagline}</span>
+      <span class="tag mysl" data-mysli={JSON.stringify(MYSLI)}>{MYSLI[0]}</span>
     </div>
     <div class="links">
       <a href={SITE.instagram} rel="me">Instagram</a>
@@ -19,12 +28,16 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+<script>
+  const el = document.querySelector<HTMLElement>('.mysl');
+  if (el) { const m: string[] = JSON.parse(el.dataset.mysli || '[]'); if (m.length) el.textContent = m[Math.floor(Math.random() * m.length)]; }
+</script>
 
 <style>
   .site-footer { background: #090d0b; color: var(--muted); }
   .inner { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding-block: 56px; }
   .brand { display: flex; flex-direction: column; gap: 14px; }
-  .tag { font-family: var(--mono); font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .tag { font-family: var(--mono); font-size: 22px; letter-spacing: 0.06em; color: var(--muted); }
   .links { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; }
   .links a { color: var(--ink-soft); }
   .links a:hover { color: var(--amber); }
