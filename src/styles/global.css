@@ -109,7 +109,7 @@ a:hover { color: #ffd27a; }
   ::view-transition-old(root) { animation: tv-off .24s cubic-bezier(.6,0,.9,.4) both; }
   ::view-transition-new(root) { animation: tv-on .3s cubic-bezier(.1,.6,.3,1) .2s both; }
   .site-header { view-transition-name: header; }
-  ::view-transition-group(header), ::view-transition-group(odo) { animation: none; }
+  ::view-transition-group(header) { animation: none; }
 }
 @keyframes tv-off {
   0%   { transform: scale(1, 1); filter: brightness(1); opacity: 1; }
