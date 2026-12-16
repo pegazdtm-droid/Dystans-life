@@ -1,7 +1,7 @@
 // Podstawowe ustawienia strony. Zmieniaj tutaj, a zmiana pojawi się wszędzie.
 export const SITE = {
   name: 'dystans.life',
-  tagline: 'Złap dystans.',
+  tagline: 'Złap dystans…',
   description:
     'Blog o podróżach, psychologii codzienności, praktycznych poradach i życiu — wszystko oglądane z dystansu.',
   author: 'Ernest',
