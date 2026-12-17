@@ -1,0 +1,282 @@
+---
+// Generator karuzel na Instagram w stylu dystans.life.
+// Wklejasz tekst → dostajesz slajdy 1080×1350 do pobrania albo udostępnienia.
+// Strona nie jest linkowana ani indeksowana.
+import '@fontsource/young-serif/400.css';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource/vt323';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import las from '../assets/las-pionowy.jpg';
+import { WORD_PATH } from '../components/logoPaths';
+import { CATEGORIES } from '../site';
+
+const bg = await getImage({ src: las, width: 1200, format: 'jpg', quality: 85 });
+const cats = Object.values(CATEGORIES).map((c) => c.name);
+const example = `perspektywa
+Prolog
+Dystans to nie miejsce, w którym się jest.
+
+Z bliska wszystko jest za duże. Mail o 22:47. Pretensja rzucona przy obiedzie. Korek, który jest akurat dzisiaj.
+
+Mówi się „złap dystans”, ale dystansu się nie łapie. Dystans się przechodzi.
+
+Droga bez kierunku to nie dystans. To spacer. Kto idzie byle dokąd, dochodzi byle gdzie i nazywa to spontanicznością.
+
+Z doliny góra jest ścianą. Z grani jest jednym z wielu fałdów terenu.
+
+Gdzie ustawisz kierunek, tam będziesz. A stamtąd zobaczysz to, czego stąd nie widać.`;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Karuzela — dystans.life</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0d1210" />
+  </head>
+  <body>
+    <main class="tool">
+      <h1>KARUZELA</h1>
+      <p class="help">
+        1. linia: dział ({cats.join(' / ')}) — albo pomiń.<br />
+        Pierwszy akapit: tytuł (1. linia) i podtytuł (reszta).<br />
+        Każdy kolejny akapit (oddziel pustą linią) = osobny slajd.<br />
+        Ostatni akapit = pointa. Na końcu sam dodaję slajd „link w bio”.
+      </p>
+      <textarea id="src" spellcheck="false">{example}</textarea>
+      <div class="row">
+        <button class="btn" id="go" type="button">Generuj</button>
+        <label class="opt"><input type="checkbox" id="cta" checked /> slajd z linkiem</label>
+      </div>
+      <div class="row actions" hidden>
+        <button class="btn" id="share" type="button">Udostępnij</button>
+        <button class="btn" id="save" type="button">Pobierz</button>
+      </div>
+      <p class="note" id="note"></p>
+      <div id="out" class="out"></div>
+    </main>
+
+    <script is:inline define:vars={{ WORD_PATH, BG: bg.src, CATS: cats }}>
+      const W = 1080, H = 1350, PAD = 96;
+      const C = {
+        bg: '#0d1210', ink: '#f6efe0', soft: '#c9bfab', muted: '#9b937f',
+        neon: '#8dffbd', glow: '#22ff86', red: '#ff4b3e', amber: '#f2b544', amberText: '#ffd27a',
+      };
+      const F = { display: '"Young Serif"', text: '"Newsreader Variable"', mono: '"VT323"' };
+      const PL = 'ąćęłńóśźżĄĆĘŁŃÓŚŹŻ„”…–';
+
+      const img = new Image();
+      const imgReady = new Promise((res) => { img.onload = res; img.onerror = res; });
+      img.src = BG;
+      const fontsReady = Promise.all([
+        document.fonts.load(`400 100px ${F.display}`, 'Aa' + PL),
+        document.fonts.load(`400 60px ${F.text}`, 'Aa' + PL),
+        document.fonts.load(`italic 400 60px ${F.text}`, 'Aa' + PL),
+        document.fonts.load(`400 40px ${F.mono}`, 'AA' + PL.toUpperCase()),
+      ]);
+
+      function parse(text) {
+        let blocks = text.replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+        let cat = '';
+        if (blocks.length) {
+          const lines = blocks[0].split('\n');
+          if (CATS.includes(lines[0].trim().toLowerCase())) {
+            cat = lines.shift().trim();
+            blocks[0] = lines.join('\n').trim();
+            if (!blocks[0]) blocks.shift();
+          }
+        }
+        const [cover = '', ...rest] = blocks;
+        const [title = '', ...sub] = cover.split('\n');
+        return { cat, title: title.trim(), sub: sub.join(' ').trim(), body: rest.map((b) => b.replace(/\n/g, ' ')) };
+      }
+
+      function wrap(ctx, text, maxW) {
+        const words = text.split(/\s+/); const lines = []; let line = '';
+        for (const w of words) {
+          const t = line ? line + ' ' + w : w;
+          if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+      function fit(ctx, text, font, maxW, maxH, from, to, lh) {
+        for (let s = from; s >= to; s -= 2) {
+          ctx.font = font(s);
+          const lines = wrap(ctx, text, maxW);
+          if (lines.length * s * lh <= maxH) return { size: s, lines };
+        }
+        ctx.font = font(to);
+        return { size: to, lines: wrap(ctx, text, maxW) };
+      }
+      function spacing(ctx, px) { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; }
+
+      function background(ctx) {
+        ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+        if (img.naturalWidth) {
+          const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+          const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+          ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
+        }
+        ctx.fillStyle = 'rgba(8, 12, 10, .80)'; ctx.fillRect(0, 0, W, H);
+        const v = ctx.createRadialGradient(W / 2, H * .45, H * .2, W / 2, H * .5, H * .85);
+        v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
+        ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+        // ziarno
+        const n = ctx.createImageData(W, H); const d = n.data;
+        for (let i = 0; i < d.length; i += 4) { const g = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 10; }
+        const t = document.createElement('canvas'); t.width = W; t.height = H; t.getContext('2d').putImageData(n, 0, 0);
+        ctx.drawImage(t, 0, 0);
+      }
+
+      function logo(ctx, x, y, w, stripes) {
+        const s = w / 273;
+        ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+        const word = new Path2D(WORD_PATH);
+        if (stripes) {
+          [[66, 1.7, '#ffd27a', '#f2b544'], [69.6, 1.45, '#ff9a5c', '#e0762f'], [72.9, 1.2, '#ff7a62', '#c4513a']].forEach(([yy, h, c, g]) => {
+            ctx.save(); ctx.shadowColor = g; ctx.shadowBlur = 6 * s; ctx.fillStyle = c;
+            ctx.fillRect(0, yy - 62 + 62, 272.5, h); ctx.restore();
+          });
+        }
+        ctx.save(); ctx.translate(-1.98, 62);
+        ctx.fillStyle = 'rgba(60,255,150,.07)'; ctx.fill(word);
+        ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.6, 1.1 * s) / s;
+        ctx.strokeStyle = C.neon; ctx.shadowColor = C.glow;
+        ctx.shadowBlur = 14 * s; ctx.stroke(word);
+        ctx.shadowBlur = 4 * s; ctx.stroke(word);
+        ctx.restore();
+        ctx.save(); ctx.fillStyle = C.red; ctx.shadowColor = C.red; ctx.shadowBlur = 10 * s;
+        ctx.beginPath(); ctx.arc(266, 56, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        ctx.restore();
+      }
+
+      function chrome(ctx, cat, i, n, mark = true) {
+        ctx.textBaseline = 'alphabetic';
+        if (cat) {
+          ctx.font = `400 34px ${F.mono}`; spacing(ctx, 6);
+          ctx.fillStyle = C.amberText; ctx.shadowColor = 'rgba(242,181,68,.55)'; ctx.shadowBlur = 8;
+          ctx.fillText(cat.toUpperCase(), PAD, PAD + 20); ctx.shadowBlur = 0;
+        }
+        ctx.font = `400 30px ${F.mono}`; spacing(ctx, 4); ctx.fillStyle = C.muted;
+        const t = `${i}/${n}`; ctx.fillText(t, W - PAD - ctx.measureText(t).width, H - PAD + 10);
+        if (i < n) { ctx.fillStyle = C.amberText; ctx.fillText('▸', W - PAD - ctx.measureText(t).width - 40, H - PAD + 10); }
+        spacing(ctx, 0);
+        if (mark) logo(ctx, PAD, H - PAD - 46, 150, false);
+      }
+
+      function drawLines(ctx, lines, x, y, size, lh, color, glow) {
+        ctx.fillStyle = color;
+        if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 18; }
+        lines.forEach((l, k) => ctx.fillText(l, x, y + k * size * lh));
+        ctx.shadowBlur = 0;
+      }
+
+      function slide(kind, data, i, n) {
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d');
+        background(ctx);
+        const maxW = W - PAD * 2;
+        if (kind === 'cover') {
+          logo(ctx, PAD, 250, 300, true);
+          const t = fit(ctx, data.title, (s) => `400 ${s}px ${F.display}`, maxW, 520, 150, 70, 1.08);
+          let y = 640;
+          drawLines(ctx, t.lines, PAD, y, t.size, 1.08, C.ink);
+          y += t.lines.length * t.size * 1.08 + 30;
+          if (data.sub) {
+            const sb = fit(ctx, data.sub, (s) => `italic 400 ${s}px ${F.text}`, maxW, 300, 52, 36, 1.35);
+            drawLines(ctx, sb.lines, PAD, y + sb.size * .3, sb.size, 1.35, C.soft);
+          }
+          chrome(ctx, data.cat, i, n, false);
+        } else if (kind === 'body' || kind === 'point') {
+          const isPoint = kind === 'point';
+          const font = isPoint ? (s) => `400 ${s}px ${F.display}` : (s) => `400 ${s}px ${F.text}`;
+          const lh = isPoint ? 1.15 : 1.38;
+          const r = fit(ctx, data.text, font, maxW, H - PAD * 2 - 260, isPoint ? 96 : 66, isPoint ? 52 : 38, lh);
+          const blockH = r.lines.length * r.size * lh;
+          const y = (H - blockH) / 2 + r.size * .8;
+          drawLines(ctx, r.lines, PAD, y, r.size, lh, isPoint ? C.ink : '#ece4d2');
+          chrome(ctx, data.cat, i, n);
+        } else if (kind === 'cta') {
+          logo(ctx, (W - 620) / 2, 470, 620, true);
+          ctx.font = `400 40px ${F.mono}`; spacing(ctx, 8);
+          const label = 'CAŁOŚĆ NA DYSTANS.LIFE';
+          const tw = ctx.measureText(label).width;
+          const bx = (W - tw) / 2 - 36, by = 820, bw = tw + 72, bh = 84;
+          ctx.save(); ctx.strokeStyle = C.amber; ctx.lineWidth = 3; ctx.shadowColor = 'rgba(242,181,68,.8)'; ctx.shadowBlur = 16;
+          ctx.strokeRect(bx, by, bw, bh); ctx.restore();
+          ctx.fillStyle = C.amberText; ctx.shadowColor = 'rgba(242,181,68,.6)'; ctx.shadowBlur = 8;
+          ctx.fillText(label, (W - tw) / 2, by + 56); ctx.shadowBlur = 0;
+          ctx.font = `400 34px ${F.mono}`; spacing(ctx, 6); ctx.fillStyle = C.muted;
+          const s2 = 'LINK W BIO'; ctx.fillText(s2, (W - ctx.measureText(s2).width) / 2, by + 170);
+          spacing(ctx, 0);
+          ctx.font = `400 30px ${F.mono}`; spacing(ctx, 4); ctx.fillStyle = C.muted;
+          const t = `${i}/${n}`; ctx.fillText(t, W - PAD - ctx.measureText(t).width, H - PAD + 10); spacing(ctx, 0);
+        }
+        return cv;
+      }
+
+      let files = [];
+      async function generate() {
+        await Promise.all([imgReady, fontsReady]);
+        const d = parse(document.getElementById('src').value);
+        const withCta = document.getElementById('cta').checked;
+        const plan = [['cover', d]];
+        d.body.forEach((t, k) => plan.push([k === d.body.length - 1 ? 'point' : 'body', { text: t, cat: d.cat }]));
+        if (withCta) plan.push(['cta', {}]);
+        const n = plan.length;
+        const out = document.getElementById('out'); out.innerHTML = '';
+        files = [];
+        const slug = (d.title || 'karuzela').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        for (let k = 0; k < n; k++) {
+          const cv = slide(plan[k][0], plan[k][1], k + 1, n);
+          const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.92));
+          const name = `${slug}-${String(k + 1).padStart(2, '0')}.jpg`;
+          files.push(new File([blob], name, { type: 'image/jpeg' }));
+          const url = URL.createObjectURL(blob);
+          const fig = document.createElement('a'); fig.href = url; fig.download = name; fig.className = 'thumb';
+          const im = document.createElement('img'); im.src = url; im.alt = `Slajd ${k + 1}`;
+          fig.appendChild(im); out.appendChild(fig);
+        }
+        document.querySelector('.actions').hidden = false;
+        document.getElementById('note').textContent = `${n} slajdów, 1080×1350. Dotknij slajdu, żeby pobrać pojedynczo.`;
+      }
+      document.getElementById('go').addEventListener('click', generate);
+      document.getElementById('share').addEventListener('click', async () => {
+        if (navigator.canShare && navigator.canShare({ files })) {
+          try { await navigator.share({ files }); } catch (e) {}
+        } else {
+          document.getElementById('note').textContent = 'Ta przeglądarka nie udostępnia plików. Użyj „Pobierz”.';
+        }
+      });
+      document.getElementById('save').addEventListener('click', async () => {
+        for (const f of files) {
+          const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
+          document.body.appendChild(a); a.click(); a.remove();
+          await new Promise((r) => setTimeout(r, 350));
+        }
+      });
+    </script>
+
+    <style>
+      .tool { max-width: 1100px; margin: 0 auto; padding: 40px 20px 80px; }
+      h1 { margin: 0 0 12px; font-family: var(--mono); font-weight: 400; font-size: 44px; letter-spacing: .12em; color: var(--amber); }
+      .help { margin: 0 0 16px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+      textarea {
+        width: 100%; min-height: 320px; padding: 16px; resize: vertical;
+        background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px;
+        font: 17px/1.5 var(--text);
+      }
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+      .opt { font-family: var(--mono); font-size: 20px; letter-spacing: .06em; color: var(--soft, var(--ink-soft)); }
+      .note { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+      .out { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 20px; }
+      .thumb img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 3px; }
+      button.btn { background: transparent; }
+    </style>
+  </body>
+</html>

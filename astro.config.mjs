@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://dystans.life',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/\/(ig|karuzela)(\.html)?$/.test(new URL(page).pathname) })],
 });
